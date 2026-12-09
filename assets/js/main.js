@@ -245,3 +245,27 @@ document.querySelectorAll(".of-filter [data-filter]").forEach(function (b, _, to
     if (vazio) vazio.hidden = visiveis > 0;
   });
 });
+
+/* 404 bilíngue: o site só tem um /404.html. Quem chegou por um endereço /en/ vê o inglês primeiro. */
+(function () {
+  var s = document.querySelector('[data-404]');
+  if (!s || !/\/en\//.test(location.pathname)) return;
+  document.documentElement.lang = 'en';
+  var h = s.querySelector('h1'), em = h && h.querySelector('em');
+  if (h && em) {
+    var pt = h.firstChild.textContent.trim(), en = em.textContent.replace(/^·\s*/, '').trim();
+    h.textContent = en + ' ';
+    var e = document.createElement('em'); e.lang = 'pt-BR'; e.textContent = '· ' + pt; h.appendChild(e);
+    document.title = en + ' | Rio Dental Clinic';
+  }
+  var leads = s.querySelectorAll('.lead');
+  if (leads.length > 1) { leads[0].parentNode.insertBefore(leads[1], leads[0]); leads[1].classList.remove('lead-en'); leads[0].classList.add('lead-en'); }
+  var a = s.querySelector('.actions');
+  if (a && a.children.length > 1) {
+    var pri = a.children[0], sec = a.children[1], seta = pri.querySelector('svg');
+    a.insertBefore(sec, pri); sec.className = pri.className; pri.className = 'btn btn-light btn-lg';
+    if (seta) sec.appendChild(seta);
+  }
+  var p = document.querySelector('.of-paths2');
+  if (p && p.children.length > 1) p.insertBefore(p.children[1], p.children[0]);
+})();
