@@ -84,7 +84,7 @@
 }
 </script>
 <style id="previa">
-.previa-faixa { position: relative; z-index: 60; background: #DCE3E0; color: #22282b; font-family: "DM Sans", system-ui, sans-serif; }
+.previa-faixa { position: relative; z-index: 40; /* abaixo do cabeçalho (50): o menu do celular cobre a faixa */ background: #DCE3E0; color: #22282b; font-family: "DM Sans", system-ui, sans-serif; }
 .previa-wrap { width: min(100% - 32px, 1240px); margin-inline: auto; padding: 10px 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; font-size: 14px; line-height: 1.4; text-align: center; }
 .previa-wrap strong { font-weight: 700; }
 .previa-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; list-style: none; margin: 0; padding: 0; counter-reset: pv; flex-basis: 100%; }
@@ -99,7 +99,7 @@
 @media (max-width: 760px) {
   .previa-wrap { font-size: 13px; padding: 8px 0; gap: 4px 10px; }
   .previa-links { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
-  .previa-nota { display: none; }
+  .previa-nota { font-size: 12px; }
 }
 </style>
 <script>
