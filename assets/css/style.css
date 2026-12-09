@@ -980,3 +980,14 @@ main .of-table a.of-chiplink:hover { background: var(--c-primary); color: #fff; 
 
 /* Home: botão do bloco "Know who's treating you" sem os chips que davam o espaço (09/12) */
 .of-float .box > p + .btn { margin-top: 24px; }
+
+/* Balão de interpretação (09/12): fecha listas e tabelas dizendo o que aquilo significa para o paciente.
+   Cor própria, texto em tamanho normal e pontinha apontando para o bloco: não pode parecer nota de rodapé. */
+:root { --of-balao: #E3ECE8; --of-balao-ink: #1E2925; }
+.of-balao { grid-column: 1 / -1; position: relative; max-width: 780px; margin-top: 36px; padding: 22px 28px; background: var(--of-balao); color: var(--of-balao-ink); border-radius: 22px; font-size: clamp(1rem, .96rem + .2vw, 1.125rem); line-height: 1.6; }
+.of-balao::before { content: ""; position: absolute; top: -8px; left: 40px; width: 18px; height: 18px; background: inherit; border-radius: 3px; transform: rotate(45deg); }
+.of-balao p { margin: 0; color: inherit; font-size: inherit; }
+.of-dark .of-balao { background: rgba(255, 255, 255, .1); color: #fff; }
+@media (max-width: 599px) { .of-balao { padding: 18px 20px; margin-top: 28px; } }
+.of-balao:not(:last-child) { margin-bottom: 40px; }
+.of-dark .of-balao { background: #3B4044; }
