@@ -977,3 +977,6 @@ main .of-table a.of-chiplink:hover { background: var(--c-primary); color: #fff; 
 .of-paths2 a:hover { background: var(--c-primary-soft); }
 .of-paths2 .i { width: 18px; height: 18px; }
 @media (max-width: 699px) { .of-paths2 { grid-template-columns: minmax(0, 1fr); } }
+
+/* Home: botão do bloco "Know who's treating you" sem os chips que davam o espaço (09/12) */
+.of-float .box > p + .btn { margin-top: 24px; }
